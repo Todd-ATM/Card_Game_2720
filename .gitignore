@@ -10,7 +10,7 @@
 
 # Executable files as they appear in different OSes 
 *.exe
-./test_project
+project
 ./project
 
 # Temporary files
@@ -54,3 +54,6 @@ obj/
 # Eclipse files
 .project
 .settings
+
+# VS code files
+.vscode/

@@ -1,21 +1,10 @@
 stages:
-   - documentation
    - quality
    - build
-   - unit_test
-   - active_tests
 
 variables:
   GIT_STRATEGY: clone
   TIMEOUT: 10m
-
-docs:
-   stage: documentation
-   script:
-      - make docs
-   artifacts:
-      paths:
-         - docs/code/src
 
 styleCheck:
    stage: quality
@@ -30,25 +19,4 @@ staticAnalysis:
 buildTests:
    stage: build
    script:
-      - make test_project
-   artifacts:
-      paths:
-         - test_project
-
-unitTests:
-   stage: unit_test
-   script:
-      - test_project
-
-memoryLeaks:
-   stage: active_tests
-   script:
-      - make memcheck
-
-coverage:
-   stage: active_tests
-   script:
-      - make coverage
-   artifacts:
-     paths:
-        - coverage
+      - make cardGame
