@@ -34,7 +34,7 @@ STYLE_CHECK = cpplint
 ################################################################################
 
 # Default goal
-.DEFAULT_GOAL := cardGame
+.DEFAULT_GOAL := compileProject
 
 ################################################################################
 # Clean-up targets
@@ -68,7 +68,7 @@ clean: clean-exec clean-obj clean-temp
 # Compilation targets
 # compilation for making the project
 # using the files in include, src, and src/project
-compileProject: ${SRC_DIR} ${PROJECT_SRC_DIR} clean-exec
+${PROJECT}: ${SRC_DIR} ${PROJECT_SRC_DIR} clean-exec
 	${CXX} ${CXXVERSION} -o ${PROJECT} ${INCLUDE} \
 	${SRC_DIR}/*.cpp ${PROJECT_SRC_DIR}/*.cpp
 

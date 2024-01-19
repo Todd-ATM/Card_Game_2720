@@ -10,8 +10,8 @@
 
 # Executable files as they appear in different OSes 
 *.exe
-project
-./project
+cardGame
+./cardGame
 
 # Temporary files
 *~
