@@ -16,7 +16,7 @@ staticAnalysis:
    script:
       - make static
 
-buildTests:
+buildProject:
    stage: build
    script:
       - make cardGame
