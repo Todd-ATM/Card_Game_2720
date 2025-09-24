@@ -72,6 +72,8 @@ ${PROJECT}: ${SRC_DIR} ${PROJECT_SRC_DIR} clean-exec
 	${CXX} ${CXXVERSION} -o ${PROJECT} ${INCLUDE} \
 	${SRC_DIR}/*.cpp ${PROJECT_SRC_DIR}/*.cpp
 
+compileProject: ${PROJECT}
+
 ################################################################################
 # Test targets
 ################################################################################
