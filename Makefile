@@ -28,6 +28,7 @@ INCLUDE = -I ${SRC_INCLUDE}
 # Tool variables
 STATIC_ANALYSIS = cppcheck
 STYLE_CHECK = cpplint
+MEMORY_CHECK = valgrind
 
 ################################################################################
 # Targets
@@ -35,6 +36,12 @@ STYLE_CHECK = cpplint
 
 # Default goal
 .DEFAULT_GOAL := compileProject
+
+# Tool version info
+version:
+	${STATIC_ANALYSIS} --version
+	${STYLE_CHECK} --version
+	${MEMORY_CHECK} --version
 
 ################################################################################
 # Clean-up targets
@@ -83,7 +90,7 @@ all: static style memcheck
 
 # To perform the memory checks
 memcheck: ${PROJECT}
-	valgrind --tool=memcheck --leak-check=yes --error-exitcode=1 ./${PROJECT}
+	${MEMORY_CHECK} --tool=memcheck --leak-check=yes --error-exitcode=1 ./${PROJECT}
 
 # To perform the static check 
 static: ${SRC_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
