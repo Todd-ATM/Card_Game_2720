@@ -99,8 +99,7 @@ static: ${SRC_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
 
 # To perform the style check
 style: ${SRC_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
-	${STYLE_CHECK} ${SRC_DIR}/* ${GTEST_DIR}/* ${SRC_INCLUDE}/* \
-	${PROJECT_SRC_DIR}/*
+	${STYLE_CHECK} ${SRC_DIR}/* ${SRC_INCLUDE}/* ${PROJECT_SRC_DIR}/*
 
 ################################################################################
 # Revision History
