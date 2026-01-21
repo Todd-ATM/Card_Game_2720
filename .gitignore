@@ -10,8 +10,8 @@
 
 # Executable files as they appear in different OSes 
 *.exe
-cardGame
-./cardGame
+test_project
+project
 
 # Temporary files
 *~
@@ -35,7 +35,12 @@ docs/.\#*~
 # make docs artifacts
 # -- we want to download and read these but we
 #    do not want to push a copy to the repo
-html/
+docs/code/src/html
+docs/code/src/doxyErrors.txt
+docs/code/src/doxyfile.bak
+
+# make staticRpt artifact
+static.rpt
 
 # make coverage artifacts
 results.coverage
@@ -56,4 +61,4 @@ obj/
 .settings
 
 # VS code files
-.vscode/
+.vscode

@@ -1,6 +1,6 @@
 # CPSC2720 Minor Project: Card Game - Mission Control
 
-Last Updated: 2025-09-24 by Nicole Wilson [n.wilson@uleth.ca]
+Last Updated: 2026-01-20 by Ahmed Mohamedeen [a.mohamedeen@uleth.ca]
 
 Notes:
 
