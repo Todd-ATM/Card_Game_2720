@@ -58,10 +58,12 @@ clean-obj:
 clean-temp:
 	rm -rf *~ \#* .\#* \
 	${SRC_DIR}/*~ ${SRC_DIR}/\#* ${SRC_DIR}/.\#* \
+	${GTEST_DIR}/*~ ${GTEST_DIR}/\#* ${GTEST_DIR}/.\#* \
 	${SRC_INCLUDE}/*~ ${SRC_INCLUDE}/\#* ${SRC_INCLUDE}/.\#* \
 	${PROJECT_SRC_DIR}/*~ ${PROJECT_SRC_DIR}/\#* ${PROJECT_SRC_DIR}/.\#* \
+	${DESIGN_DIR}/*~ ${DESIGN_DIR}/\#* ${DESIGN_DIR}/.\#* \
+	static.rpt *.gcov *.gcda *.gcno 
 
-.PHONY: clean
 clean: clean-exec clean-obj clean-temp
 
 ################################################################################
@@ -88,21 +90,33 @@ compileProject: ${PROJECT}
 # To perform all tests
 all: static style memcheck
 
-# To perform the memory checks
+# To perform the memory checks - used by .gitlab-ci.yml
 memcheck: ${PROJECT}
-	${MEMORY_CHECK} --tool=memcheck --leak-check=yes --error-exitcode=1 ./${PROJECT}
+	valgrind --tool=memcheck --leak-check=yes --error-exitcode=1 ./${PROJECT}
 
-# To perform the static check 
-static: ${SRC_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
-	${STATIC_ANALYSIS} --verbose --enable=all ${SRC_DIR} ${PROJECT_SRC_DIR} \
-	${SRC_INCLUDE} --suppress=missingInclude --error-exitcode=1
+# To perform the memory checks, reports more details that memcheck
+fullmemcheck: ${PROJECT}
+	valgrind --tool=memcheck --leak-check=full --error-exitcode=1 ./${PROJECT}
 
-# To perform the style check
-style: ${SRC_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
-	${STYLE_CHECK} ${SRC_DIR}/* ${SRC_INCLUDE}/* ${PROJECT_SRC_DIR}/*
+# To perform the static check - used by .gitlab-ci.yml
+static: ${SRC_DIR}
+	${STATIC_ANALYSIS} --verbose --enable=all ${SRC_DIR} \
+	${SRC_INCLUDE} --suppress=missingInclude --suppress=missingIncludeSystem --error-exitcode=1
+
+# To perform the static check and creates detailed report called static.rpt
+staticRpt: ${SRC_DIR}
+	${STATIC_ANALYSIS} --verbose --enable=all ${SRC_DIR} --checkers-report=static.rpt \
+	${SRC_INCLUDE} --suppress=missingInclude --suppress=missingIncludeSystem --error-exitcode=1
+
+# To perform the style check - used by .gitlab-ci.yml
+style: ${SRC_DIR} ${GTEST_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
+	${STYLE_CHECK} ${SRC_DIR}/* ${GTEST_DIR}/* ${SRC_INCLUDE}/* \
 
 ################################################################################
 # Revision History
+################################################################################
+# Updated: 2026-01-20 Ahmed Mohamedeen <a.mohamedeen@uleth.ca>
+#  Updated Makefile in accordance with the Makefile updates for 2026 to work on Gitlab and Ubuntu
 ################################################################################
 # Updated: 2023-12-15 Nicole Wilson <n.wilson@uleth.ca>
 #  Create a template for the CPSC2720 Card Game Minor Project
