@@ -1,5 +1,5 @@
 // Minimal source file that allows the pipeline to pass.
-#include "Game.h"
+#include "Game.hpp"
 
 
 int main() {
