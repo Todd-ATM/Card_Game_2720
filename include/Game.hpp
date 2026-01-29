@@ -12,7 +12,7 @@ class Game {
   void gameLoop();
 
  private:
-  Player *currentPlayer, *humanPlayer, *aiPlayer;
+  Player *currentPlayer; //TODO: add concrete humanPlayer and aiPlayer objects when they exist
 };
 
 #endif

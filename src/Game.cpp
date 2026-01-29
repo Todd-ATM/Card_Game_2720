@@ -13,3 +13,7 @@ void Game::start() {
 void Game::gameLoop() {
     //do something eventually
 }
+
+Game::~Game() {
+    //do something eventually
+}
