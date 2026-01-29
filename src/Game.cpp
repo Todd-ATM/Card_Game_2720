@@ -1,4 +1,5 @@
 #include "Game.hpp"
+#include <iostream>
 
 //default constructor
 Game::Game() {
@@ -7,4 +8,8 @@ Game::Game() {
 
 void Game::start() {
     std::cout << "Game has started" << std::endl;
+}
+
+void Game::gameLoop() {
+    //do something eventually
 }
