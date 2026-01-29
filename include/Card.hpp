@@ -4,13 +4,12 @@
 #include <string>
 
 class Card {
-    public:
+ public:
         Card();
         virtual ~Card();
 
         virtual std::string getType() const = 0;
         virtual std::string toString() const = 0;
-
 }
 
 #endif
