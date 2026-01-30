@@ -13,7 +13,7 @@ class BonusCard : public Card {
     ~BonusCard() override;
 
     std::string getType() const override;
-    Std::string toString() const override;
+    std::string toString() const override;
 };
 
 #endif
