@@ -4,11 +4,8 @@
 #ifndef BONUSCARD_HPP
 #define BONUSCARD_HPP
 
-
-
 class BonusCard : public Card {
- private: 
-
+ private:
     std::string name;
 
  public:

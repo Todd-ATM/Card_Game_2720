@@ -9,12 +9,10 @@
 
 class CrewCard : public Card {
  private:
-    
     char mission;
     int rank;
 
  public:
-    
     CrewCard(char mission, int rank);
     ~CrewCard() override;
 
