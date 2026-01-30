@@ -1,8 +1,10 @@
+#include <string>
+#include "Card.hpp"
+
 #ifndef BONUSCARD_HPP
 #define BONUSCARD_HPP
 
-#include "Card.hpp"
-#include <string>
+
 
 class BonusCard : public Card {
  private: 

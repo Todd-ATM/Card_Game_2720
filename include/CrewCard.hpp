@@ -1,8 +1,11 @@
+#include <string>
+#include "Card.hpp"
+
 #ifndef CREWCARD_HPP
 #define CREWCARD_HPP
 
-#include "Card.hpp"
-#include <string>
+
+
 
 class CrewCard : public Card {
  private:
