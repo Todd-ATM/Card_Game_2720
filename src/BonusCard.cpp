@@ -5,10 +5,10 @@ BonusCard::BonusCard(const std::string& name)
 
 BonusCard::~BonusCard() {}
 
-std::string BonusCard::getType() const{
+std::string BonusCard::getType() const {
     return "BonusCard";
 }
 
-std::string BonusCard::toString() const{
+std::string BonusCard::toString() const {
     return "Orbiter: " + name;
 }
