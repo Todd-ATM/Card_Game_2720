@@ -1,7 +1,7 @@
 #include "CrewCard.hpp"
 
 CrewCard::CrewCard(char mission, int rank)
- : mission(mission), rank(rank) {}
+: mission(mission), rank(rank) {}
 
 CrewCard::~CrewCard() {}
 
@@ -18,6 +18,6 @@ std::string CrewCard::getType() const {
 }
 
 std::string CrewCard::toString() const {
-    return "Crew [Mission: " + std::string(1, mission) + 
+    return "Crew [Mission: " + std::string(1, mission) +
         ", Rank: " + std::to_string(rank) + "]";
 }
