@@ -1,7 +1,16 @@
 #ifndef PLAYER_HPP_INCLUDED
 #define PLAYER_HPP_INCLUDED
 
+#include <string>
+#include <vector>
 #include "RecruitDecision.hpp"
+
+//forward class declarations
+//avoids needing Collection headers for now
+class Card;
+class CardSet;
+class Hand;
+
 class Player {
  public:
   Player(); //default constructor
@@ -9,6 +18,9 @@ class Player {
 
   //implemented differently depending ai or human
   virtual RecruitDecision chooseRecruitAction() = 0;
+
+  virtual void addCard(Card* card);
+
 };
 
 #endif
