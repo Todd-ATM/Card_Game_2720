@@ -44,7 +44,14 @@ bool Game::isGameOver() {
 void Game::gameLoop() {
     int DemoTurns = 6;
     while (turnCount < DemoTurns) {
-        std::cout << currentPlayer->getName() << ": Turn" << std::endl;
+        std::cout << R"(
+
+=================================
+)" << std::endl;
+        std::cout << currentPlayer->getName() << " TURN" << std::endl;
+        std::cout << R"(
+=================================
+        )" << std::endl;
         Player* opponent = getOpponent();
         takeTurn(opponent);
         switchTurn();
