@@ -3,6 +3,3 @@
 RecruitDecision HumanPlayer::chooseRecruitAction() {
     return RecruitDecision::Draw3;
 }
-
-
-

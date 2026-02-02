@@ -11,7 +11,3 @@ void Player::addCard(Card*) {
 std::string Player::getName() {
     return name;
 }
-
-void Player::setName(std::string newName) {
-    this->name = newName;
-}
