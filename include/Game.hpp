@@ -27,6 +27,7 @@ class Game {
   int turnCount;
 
   void takeTurn(Player* opponent);
+  void switchTurn();
   Player* getOpponent();
 };
 

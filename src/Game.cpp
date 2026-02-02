@@ -47,6 +47,7 @@ void Game::gameLoop() {
         std::cout << currentPlayer->getName() << ": Turn" << std::endl;
         Player* opponent = getOpponent();
         takeTurn(opponent);
+        switchTurn();
         turnCount++;
     }
 }
@@ -66,6 +67,14 @@ void Game::takeTurn(Player* opponent) {
         std::cout << "You picked Recruit From Mission Control" << std::endl;
     } else if (Decision == RecruitDecision::Draw3) {
         std::cout << "You picked Draw 3 cards" << std::endl;
+    }
+}
+
+void Game::switchTurn() {
+    if (currentPlayer == &human) {
+        currentPlayer = &ai;
+    } else {
+        currentPlayer = &human;
     }
 }
 
