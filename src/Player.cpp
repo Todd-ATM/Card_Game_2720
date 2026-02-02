@@ -1,6 +1,8 @@
 #include "Player.hpp"
 
-Player::Player() : playerHand(nullptr), name("Unknown Player") {}
+Player::Player() : playerHand(nullptr) {}
+
+Player::Player(std::string name) : playerHand(nullptr), name(name) {}
 
 Player::~Player() = default;
 

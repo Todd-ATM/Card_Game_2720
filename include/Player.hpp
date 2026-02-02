@@ -14,6 +14,7 @@ class Hand;
 class Player {
  public:
   Player(); //default constructor
+  Player(std::string name); //custom constructor
   virtual ~Player(); //virtual destructor
 
   //implemented differently depending ai or human

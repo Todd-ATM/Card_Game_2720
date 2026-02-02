@@ -6,6 +6,7 @@
 class HumanPlayer : public Player {
  public:
   RecruitDecision chooseRecruitAction() override;
+  HumanPlayer();
 };
 
 #endif

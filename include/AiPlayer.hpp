@@ -6,6 +6,7 @@
 class AiPlayer : public Player {
  public:
   RecruitDecision chooseRecruitAction() override;
+  AiPlayer();
 };
 
 #endif
