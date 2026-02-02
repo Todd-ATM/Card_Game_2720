@@ -25,6 +25,9 @@ class Game {
   AiPlayer ai;
   DrawDeck* deck;
   int turnCount;
+
+  void takeTurn(Player* opponent);
+  Player* getOpponent();
 };
 
 #endif

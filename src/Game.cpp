@@ -38,14 +38,36 @@ The Game ends when the talent pool is empty.
 
 bool Game::isGameOver() {
     //TODO(Todd): implement checks with DrawDeck class once pulled
-    return true;
+    return false;
 }
 
 void Game::gameLoop() {
-    bool isPlaying = isGameOver();
 
-    while (isPlaying) {
+    int DemoTurns = 6;
+    
+    while (turnCount < DemoTurns) {
         std::cout << currentPlayer->getName() << ": Turn" << std::endl;
+        Player* opponent = getOpponent();
+        takeTurn(opponent);
+        turnCount++;
+    }
+}
+
+Player* Game::getOpponent() {
+    if (currentPlayer == &human) {
+        return &ai;
+    }
+    return &human;
+}
+
+void Game::takeTurn(Player* opponent) {
+    RecruitDecision Decision = currentPlayer->chooseRecruitAction();
+
+    if (Decision == RecruitDecision::RecruitFromMissionControl) {
+        //temporary message
+        std::cout << "You picked Recruit From Mission Control";
+    } else if (Decision == RecruitDecision::Draw3) {
+        std::cout << "You picked Draw 3 cards";
     }
 }
 

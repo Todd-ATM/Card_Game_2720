@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <iostream>
 #include "RecruitDecision.hpp"
 
 //forward class declarations
