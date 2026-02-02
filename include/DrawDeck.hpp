@@ -4,10 +4,10 @@
 #ifndef DRAWDECK_HPP
 #define DRAWDECK_HPP
 
-class Drawdeck : public Collection{
+class DrawDeck : public Collection{
  public:
-  Drawdeck();//Constructor
-  ~Drawdeck() override;//Destructor
+  DrawDeck();//Constructor
+  ~DrawDeck() override;//Destructor
   void shuffle();//Shuffles the deck
   Card* DrawOneCard();//Draws One Card
   void DrawThreeCards(const Collection& spot);//Draws 3 cards

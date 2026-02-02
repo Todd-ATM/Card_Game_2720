@@ -5,12 +5,10 @@
 #define COLLECTION_HPP
 
 class Collection{
- private:
+ public:
   static const int max_cards = 19;
   Card* cards[max_cards];
   int count = 0;//Used to keep track of the size of each collection
-
- public:
   Collection();//Constructor
   virtual ~Collection();//Destructor
   virtual void add_card(Card* c);//Adds a card to the end of the array
