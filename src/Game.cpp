@@ -42,9 +42,7 @@ bool Game::isGameOver() {
 }
 
 void Game::gameLoop() {
-
     int DemoTurns = 6;
-    
     while (turnCount < DemoTurns) {
         std::cout << currentPlayer->getName() << ": Turn" << std::endl;
         Player* opponent = getOpponent();
@@ -65,9 +63,9 @@ void Game::takeTurn(Player* opponent) {
 
     if (Decision == RecruitDecision::RecruitFromMissionControl) {
         //temporary message
-        std::cout << "You picked Recruit From Mission Control";
+        std::cout << "You picked Recruit From Mission Control" << std::endl;
     } else if (Decision == RecruitDecision::Draw3) {
-        std::cout << "You picked Draw 3 cards";
+        std::cout << "You picked Draw 3 cards" << std::endl;
     }
 }
 
