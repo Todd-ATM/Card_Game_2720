@@ -6,7 +6,7 @@
 
 class Collection{
  private:
-  const static int max_cards = 19;
+  static const int max_cards = 19;
   Card* cards[max_cards];
   int count = 0;//Used to keep track of the size of each collection
 
