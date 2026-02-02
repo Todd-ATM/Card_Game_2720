@@ -33,7 +33,6 @@ The Game ends when the talent pool is empty.
 )" << std::endl;
     //deck.shuffle()
     currentPlayer = &human;
-    currentPlayer->setName("Human Player");
     gameLoop();
 }
 

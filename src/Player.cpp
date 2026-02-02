@@ -12,6 +12,6 @@ std::string Player::getName() {
     return name;
 }
 
-void Player::setName(std::string Name) {
-    this->name = name;
+void Player::setName(std::string newName) {
+    this->name = newName;
 }
