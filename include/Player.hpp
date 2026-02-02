@@ -20,6 +20,13 @@ class Player {
   virtual RecruitDecision chooseRecruitAction() = 0;
 
   virtual void addCard(Card* card);
+
+  std::string getName();
+  void setName(std::string Name);
+ protected:
+  //TODO(Todd) implement Hand when added
+  Hand* playerHand;
+  std::string name;
 };
 
 #endif
