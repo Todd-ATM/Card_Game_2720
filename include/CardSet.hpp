@@ -19,11 +19,10 @@ class Cardset : public Collection {
   bool AddCard(Card* c)//checks if a card is valid to add to the set
   bool sizeValid();//Makes sure their is at least 2 cards in a set
   /*Checks if there is an orbiter card added to 
-  the set and doubles the points if true */
+  the set*/
   bool OrbiterCard();
 
   SetType getSetType();//Uses enum to know what rules our set must follow
-  int score();
 
  private:
   SetType SetType_;//Used to know if the set will follow a mission or rank
