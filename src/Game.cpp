@@ -75,6 +75,15 @@ void Game::takeTurn(Player* opponent) {
         std::cout << "You picked Recruit From Mission Control" << std::endl;
     } else if (Decision == RecruitDecision::Draw3) {
         std::cout << "You picked Draw 3 cards" << std::endl;
+        for (int i = 0; i < 3; i++) {
+            Card* Drawn = deck.take_card(0);
+            if (Drawn == nullptr) {
+                break;
+            }
+            currentPlayer->addCard(Drawn);
+        }
+        std::cout << R"(Drawn up to 3 cards: the deck size is now )" << deck.size()
+        << std::endl;
     }
 }
 
