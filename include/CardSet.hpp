@@ -16,7 +16,7 @@ class Cardset : public Collection {
 
   Cardset();//Constructor
   ~Cardset() override;//Destructor
-  bool AddCard(Card* c)//checks if a card is valid to add to the set
+  bool AddCard(Card* c);//checks if a card is valid to add to the set
   bool sizeValid();//Makes sure their is at least 2 cards in a set
   /*Checks if there is an orbiter card added to 
   the set*/

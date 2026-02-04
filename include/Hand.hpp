@@ -8,7 +8,7 @@
 class Hand : public Collection {
  public:
   Hand();
-  ~Hand() override
+  ~Hand() override;
   bool HasCardWithRank(int rank);
   bool HasCardWithMission(char mission);
   Card* TakeCardWithRank(int rank);
