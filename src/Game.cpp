@@ -31,6 +31,7 @@ The Game ends when the talent pool is empty.
 =================================
 
 )" << std::endl;
+    buildDeck();
     //deck.shuffle()
     currentPlayer = &human;
     gameLoop();
@@ -87,4 +88,22 @@ void Game::switchTurn() {
 
 Game::~Game() {
     //do something eventually
+}
+
+void Game::buildDeck() {
+    //orbiters
+    deck.add_card(new BonusCard("KJ"));
+    deck.add_card(new BonusCard("DV"));
+    deck.add_card(new BonusCard("MJ"));
+
+    //crew cards
+    char Missions[] = {'I', 'F', 'M', 'J'};
+    for (char c : Missions) {
+        for (int i = 1; i <= 4; i++) {
+            deck.add_card(new CrewCard(c, i));
+        }
+    }
+
+    //quick debug to see deck size
+    std::cout << deck.size();
 }

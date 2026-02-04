@@ -6,6 +6,8 @@
 #include "HumanPlayer.hpp"
 #include "AiPlayer.hpp"
 #include "DrawDeck.hpp"
+#include "CrewCard.hpp"
+#include "BonusCard.hpp"
 
 
 class Game {
@@ -18,7 +20,6 @@ class Game {
 
  private:
   Player* currentPlayer;
-  //TODO(Todd): Change concrete classes from pointers once implemented
   HumanPlayer human;
   AiPlayer ai;
   Drawdeck deck;
@@ -27,6 +28,7 @@ class Game {
   void takeTurn(Player* opponent);
   void switchTurn();
   Player* getOpponent();
+  void buildDeck();
 };
 
 #endif
