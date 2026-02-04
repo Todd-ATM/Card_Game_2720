@@ -5,12 +5,12 @@
 #include <vector>
 #include <iostream>
 #include "RecruitDecision.hpp"
+#include "Hand.hpp"
 
 //forward class declarations
 //avoids needing Collection headers for now
 class Card;
 class CardSet;
-class Hand;
 
 class Player {
  public:
@@ -26,7 +26,7 @@ class Player {
   std::string getName();
  protected:
   //TODO(Todd) implement Hand when added
-  Hand* playerHand;
+  Hand playerHand;
   std::string name;
 };
 
