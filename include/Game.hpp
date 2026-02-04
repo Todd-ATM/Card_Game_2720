@@ -5,10 +5,8 @@
 #include "Player.hpp"
 #include "HumanPlayer.hpp"
 #include "AiPlayer.hpp"
+#include "DrawDeck.hpp"
 
-//forward class declarations
-//avoids needing DrawDeck headers for now
-class DrawDeck;
 
 class Game {
  public:
@@ -23,7 +21,7 @@ class Game {
   //TODO(Todd): Change concrete classes from pointers once implemented
   HumanPlayer human;
   AiPlayer ai;
-  DrawDeck* deck;
+  Drawdeck deck;
   int turnCount;
 
   void takeTurn(Player* opponent);
