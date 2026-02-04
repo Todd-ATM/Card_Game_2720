@@ -6,8 +6,8 @@ Player::Player(std::string name) : playerHand(), name(name) {}
 
 Player::~Player() = default;
 
-void Player::addCard(Card*) {
-    //TODO(Todd): Implement once Hand/Collection is pulled in
+void Player::addCard(Card* c) {
+    playerHand.add_card(c);
 }
 
 std::string Player::getName() {
