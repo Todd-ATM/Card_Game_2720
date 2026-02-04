@@ -3,17 +3,114 @@
 
 //default constructor
 Game::Game() {
-    //do something eventually
+    currentPlayer = nullptr;
+    turnCount = 0;
 }
 
 void Game::start() {
-    std::cout << "Game has started" << std::endl;
+    std::cout << R"(
+
+=================================
+        Mission Control
+=================================
+
+welcome to the card game Mission Control
+
+Your goal is to build your space program by recruiting talent 
+sets with matching Mission or Rank Cards.
+
+play alternates between players on each turn.
+on each turn you may:
+- Draw three cards from the talent pool
+- Ask Opponent for a card by a rank or mission
+
+lay down sets of cards with matching Ranks or Missions
+to score points.
+
+The Game ends when the talent pool is empty.
+=================================
+
+)" << std::endl;
+    buildDeck();
+    //deck.shuffle()
+    currentPlayer = &human;
+    gameLoop();
+}
+
+bool Game::isGameOver() {
+    //TODO(Todd): implement checks with DrawDeck class once pulled
+    return deck.isEmpty();
 }
 
 void Game::gameLoop() {
-    //do something eventually
+    while (!isGameOver()) {
+        std::cout << R"(
+
+=================================
+)" << std::endl;
+        std::cout << currentPlayer->getName() << " TURN" << std::endl;
+        std::cout << R"(
+=================================
+        )" << std::endl;
+        Player* opponent = getOpponent();
+        takeTurn(opponent);
+        switchTurn();
+        turnCount++;
+    }
+}
+
+Player* Game::getOpponent() {
+    if (currentPlayer == &human) {
+        return &ai;
+    }
+    return &human;
+}
+
+void Game::takeTurn(Player* opponent) {
+    RecruitDecision Decision = currentPlayer->chooseRecruitAction();
+
+    if (Decision == RecruitDecision::RecruitFromMissionControl) {
+        //temporary message
+        std::cout << "You picked Recruit From Mission Control" << std::endl;
+    } else if (Decision == RecruitDecision::Draw3) {
+        std::cout << "You picked Draw 3 cards" << std::endl;
+        for (int i = 0; i < 3; i++) {
+            Card* Drawn = deck.take_card(0);
+            if (Drawn == nullptr) {
+                break;
+            }
+            currentPlayer->addCard(Drawn);
+        }
+        std::cout << R"(Drawn up to 3 cards: the deck size is now )" << deck.size()
+        << std::endl;
+        std::cout << currentPlayer->getName() << R"( Hand size is now )"
+        << currentPlayer->getHandSize() << std::endl;
+    }
+}
+
+void Game::switchTurn() {
+    if (currentPlayer == &human) {
+        currentPlayer = &ai;
+    } else {
+        currentPlayer = &human;
+    }
 }
 
 Game::~Game() {
     //do something eventually
+}
+
+void Game::buildDeck() {
+    //orbiters
+    deck.add_card(new BonusCard("KJ"));
+    deck.add_card(new BonusCard("DV"));
+    deck.add_card(new BonusCard("MJ"));
+
+    //crew cards
+    char Missions[] = {'I', 'F', 'M', 'G'};
+    for (char c : Missions) {
+        for (int i = 1; i <= 4; i++) {
+            deck.add_card(new CrewCard(c, i));
+        }
+    }
 }
