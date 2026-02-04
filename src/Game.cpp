@@ -39,12 +39,11 @@ The Game ends when the talent pool is empty.
 
 bool Game::isGameOver() {
     //TODO(Todd): implement checks with DrawDeck class once pulled
-    return false;
+    return deck.isEmpty();
 }
 
 void Game::gameLoop() {
-    int DemoTurns = 6;
-    while (turnCount < DemoTurns) {
+    while (!isGameOver()) {
         std::cout << R"(
 
 =================================
@@ -84,6 +83,8 @@ void Game::takeTurn(Player* opponent) {
         }
         std::cout << R"(Drawn up to 3 cards: the deck size is now )" << deck.size()
         << std::endl;
+        std::cout << currentPlayer->getName() << R"( Hand size is now )"
+        << currentPlayer->getHandSize() << std::endl;
     }
 }
 
@@ -106,13 +107,10 @@ void Game::buildDeck() {
     deck.add_card(new BonusCard("MJ"));
 
     //crew cards
-    char Missions[] = {'I', 'F', 'M', 'J'};
+    char Missions[] = {'I', 'F', 'M', 'G'};
     for (char c : Missions) {
         for (int i = 1; i <= 4; i++) {
             deck.add_card(new CrewCard(c, i));
         }
     }
-
-    //quick debug to see deck size
-    std::cout << deck.size();
 }

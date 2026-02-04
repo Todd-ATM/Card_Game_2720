@@ -13,3 +13,7 @@ void Player::addCard(Card* c) {
 std::string Player::getName() {
     return name;
 }
+
+int Player::getHandSize() {
+    return playerHand.size();
+}

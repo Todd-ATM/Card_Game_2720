@@ -22,6 +22,7 @@ class Player {
   virtual RecruitDecision chooseRecruitAction() = 0;
 
   virtual void addCard(Card* card);
+  int getHandSize();
 
   std::string getName();
  protected:
