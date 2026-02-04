@@ -5,10 +5,13 @@ HumanPlayer::HumanPlayer() : Player("Human Player") {}
 RecruitDecision HumanPlayer::chooseRecruitAction() {
     while (true) {
         int Input;
-        std::cout << R"(Choose an Action:
+        std::cout << R"(
+
+==================
+Choose an Action:
 1) draw three cards from top of deck
 2) Recruit From Mission Control
-    )" << std::endl;
+)" << std::endl;
         std::cin >> Input;
         //exception handling
         if (!std::cin) { //if user enters non int
