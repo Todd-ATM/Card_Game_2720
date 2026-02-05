@@ -7,10 +7,7 @@
 #include "RecruitDecision.hpp"
 #include "Hand.hpp"
 
-//forward class declarations
-//avoids needing Collection headers for now
-class Card;
-class CardSet;
+
 
 class Player {
  public:
@@ -24,7 +21,22 @@ class Player {
   virtual void addCard(Card* card);
   int getHandSize();
 
+  //hand queries for FromMissionControl
+  bool hasMission(char mission);
+  bool hasRank(int rank);
+
+  std::vector<int> findMissionIndices(char mission);
+  std::vector<int> findRankIndices(int rank);
+
+  Card* giveCardByMission(char mission);
+  Card* giveCardByRank(int rank);
+
+  //choose which card to give away different for ai or human
+  virtual int chooseCardToGive(std::vector<int> cardOptions) = 0;
+
+
   std::string getName();
+
  protected:
   //TODO(Todd) implement Hand when added
   Hand playerHand;

@@ -30,3 +30,30 @@ Choose an Action:
         }
         }
 }
+
+int HumanPlayer::chooseCardToGive(std::vector<int> cards) {
+    std::cout << "Opponent asks for a card. choose a card to give" << std::endl;
+    for (int NumOfCard : cards) {
+        std::cout << "Hand Index: " << NumOfCard << std::endl;
+        playerHand.displayCardAtIndex(NumOfCard);
+    }
+    while (true) {
+        int chosen;
+        std::cout << "Enter hand index number to give";
+        std::cin >> chosen;
+        //exception handling
+        if (!std::cin) { //if user enters non int
+            std::cin.clear();
+            std::cin.ignore(100, '\n');
+            std::cout << "Please enter valid input" << std::endl;
+            continue;
+        }
+        for (int i = 0; i < cards.size(); i++) {
+            if (cards[i] == chosen) {
+                return chosen;
+            }
+        }
+        std::cout << R"(That is not a valid option. Choose one of the listed Indices)" << std::endl;
+    }
+    return cards[0];
+}
