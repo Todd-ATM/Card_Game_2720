@@ -1,3 +1,5 @@
+#include <vector>
+#include <iostream>
 #include "Collection.hpp"
 #include "Card.hpp"
 
@@ -11,10 +13,9 @@ class Hand : public Collection {
   ~Hand() override;
   bool HasCardWithRank(int rank);
   bool HasCardWithMission(char mission);
-  Card* TakeCardWithRank(int rank);
-  Card* TakeCardWithMission(char mission);
-  int FindCardIndexRank(int rank);
-  int FindCardIndexMission(char mission);
+  std::vector<int> FindCardIndexRank(int rank);
+  std::vector<int> FindCardIndexMission(char mission);
+  void displayCardAtIndex(int index);
 };
 
 #endif
