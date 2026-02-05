@@ -162,10 +162,12 @@ CardSet::SetType CardSet::getSetType() {
             break;
         }
     }
+    if (firstCard && secondCard != nullptr) {
     if (firstCard->getRank() == secondCard->getRank()) {
         return SetType::ByRank;
     } else if (firstCard->getMission() == secondCard->getMission()) {
         return SetType::ByMission;
+    }
     }
     return SetType::None;
 }
