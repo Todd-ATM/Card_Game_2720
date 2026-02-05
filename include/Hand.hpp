@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Collection.hpp"
 #include "Card.hpp"
+#include "CrewCard.hpp"
 
 #ifndef HAND_HPP
 #define HAND_HPP

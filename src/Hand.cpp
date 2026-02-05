@@ -9,9 +9,12 @@ bool Hand::HasCardWithMission(char mission) {
     return false;
   }
   for (int i = 0; i < count; i++) {
-    char c = cards[i]->getMission();
-    if (c == mission) {
-        return true;
+    CrewCard* crew = dynamic_cast<CrewCard*>(cards[i]);
+    if (crew != nullptr) {
+        char c = crew->getMission();
+        if (c == mission) {
+            return true;
+        }
     }
   }
   return false;
@@ -22,21 +25,26 @@ bool Hand::HasCardWithRank(int rank) {
     return false;
   }
   for (int i = 0; i < count; i++) {
-    int j = cards[i]->getRank();
-    if (j == rank) {
-        return true;
+    CrewCard* crew = dynamic_cast<CrewCard*>(cards[i]);
+    if (crew != nullptr) {
+        int j = crew->getRank();
+        if (j == rank) {
+            return true;
+        }
     }
   }
   return false;
 }
 
 
+
+
 std::vector<int> Hand::FindCardIndexMission(char mission) {
   std::vector<int> CardsMissionIndexes;
   for (int i = 0; i < count; i++) {
-    std::string cardType = cards[i]->getType();
-    if (cardType == "CrewCard") {
-      char c = cards[i]->getMission();
+    CrewCard* crew = dynamic_cast<CrewCard*>(cards[i]);
+    if (crew != nullptr) {
+      char c = crew->getMission();
       if (c == mission) {
         CardsMissionIndexes.push_back(i);
       }
@@ -49,9 +57,9 @@ std::vector<int> Hand::FindCardIndexMission(char mission) {
 std::vector<int> Hand::FindCardIndexRank(int rank) {
   std::vector<int> CardsRankIndexes;
   for (int i = 0; i < count; i++) {
-    std::string cardType = cards[i]->getType();
-    if (cardType == "CrewCard") {
-      int j = cards[i]->getRank();
+    CrewCard* crew = dynamic_cast<CrewCard*>(cards[i]);
+    if (crew != nullptr) {
+      int j = crew->getRank();
       if (j == rank) {
         CardsRankIndexes.push_back(i);
       }
@@ -61,10 +69,12 @@ std::vector<int> Hand::FindCardIndexRank(int rank) {
 }
 
 void Hand::displayCardAtIndex(int index) {
-    std::cout << "This cards rank is" << cards[index]->getRank() << endl;
-    std::cout << "This cards mission is" << cards[index]->getMission() << endl;
+    CrewCard* crew = dynamic_cast<CrewCard*>(cards[index]);
+    if (crew != nullptr) {
+     std::cout << "This cards rank is" << crew->getRank() << std::endl;
+     std::cout << "This cards mission is" << crew->getMission() << std::endl;
+    }
 }
-
 
 
 
