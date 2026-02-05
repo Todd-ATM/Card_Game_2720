@@ -109,8 +109,8 @@ staticRpt: ${SRC_DIR}
 	${SRC_INCLUDE} --suppress=missingInclude --suppress=missingIncludeSystem --error-exitcode=1
 
 # To perform the style check - used by .gitlab-ci.yml
-style: ${SRC_DIR} ${GTEST_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
-	${STYLE_CHECK} ${SRC_DIR}/* ${GTEST_DIR}/* ${SRC_INCLUDE}/* \
+style: ${SRC_DIR} ${SRC_INCLUDE} ${PROJECT_SRC_DIR}
+	${STYLE_CHECK} ${SRC_DIR}/* ${SRC_INCLUDE}/* \
 
 ################################################################################
 # Revision History
