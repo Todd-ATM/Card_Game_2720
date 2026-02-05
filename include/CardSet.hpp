@@ -6,7 +6,7 @@
 #ifndef CARDSET_HPP
 #define CARDSET_HPP
 
-class Cardset : public Collection {
+class CardSet : public Collection {
  public:
   enum SetType {
   None,
@@ -14,15 +14,16 @@ class Cardset : public Collection {
   ByMission
   };
 
-  Cardset();//Constructor
-  ~Cardset() override;//Destructor
+  CardSet();//Constructor
+  ~CardSet() override;//Destructor
   bool AddCard(Card* c);//checks if a card is valid to add to the set
   bool sizeValid();//Makes sure their is at least 2 cards in a set
   /*Checks if there is an orbiter card added to 
   the set*/
   bool OrbiterCard();
-
   SetType getSetType();//Uses enum to know what rules our set must follow
+  static const CrewCard* isCrew(Card* c);
+  static const BonusCard* isBonus(Card* c);
 
  private:
   SetType SetType_;//Used to know if the set will follow a mission or rank
