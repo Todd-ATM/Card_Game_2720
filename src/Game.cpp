@@ -90,12 +90,12 @@ void Game::takeTurn(Player* opponent) {
 
             if (opponent->hasMission(m)) {
                 Card* received = opponent->giveCardByMission(m);
-                std::cout << currentPlayer->getName() << " received a card with the mission " << m;
+                std::cout << currentPlayer->getName() << R"(received a card with the mission )" << m;
                 currentPlayer->addCard(received);
                 return;
             } else {
                 std::cout << "Opponent has no mission " << m << std::endl;
-                std::cout << "Drawing one card off the top of the deck" << std::endl;
+                std::cout << R"(Drawing one card off the top of the deck)" << std::endl;
                 Card* Drawn = deck.take_card(0);
                 if (Drawn == nullptr) {
                     return;
@@ -123,12 +123,12 @@ void Game::takeTurn(Player* opponent) {
 
             if (opponent->hasRank(r)) {
                 Card* received = opponent->giveCardByRank(r);
-                std::cout << currentPlayer->getName() << " received a card with rank " << r;
+                std::cout << currentPlayer->getName() << R"( received a card with rank )" << r;
                 currentPlayer->addCard(received);
                 return;
             } else {
                 std::cout << "Opponent has no rank " << r << std::endl;
-                std::cout << "Drawing one card off the top of the deck" << std::endl;
+                std::cout << R"(Drawing one card off the top of the deck)" << std::endl;
                 Card* Drawn = deck.take_card(0);
                 if (Drawn == nullptr) {
                     return;
