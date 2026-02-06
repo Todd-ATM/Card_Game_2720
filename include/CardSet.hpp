@@ -15,16 +15,16 @@ class CardSet : public Collection {
   };
   CardSet();//Constructor
   ~CardSet() override;//Destructor
-  bool CanAddCrewCard(CrewCard* crew);  //Card rule checker
-  bool AddCard(Card* c);//adds card to set, returns false if addition fails
-  bool sizeValid();//Makes sure their is at least 2 cards in a set
-  /*Checks if there is an orbiter card added to 
-  the set*/
-  bool CanAddOrbiterCard();
-  // SetType getSetType();//Uses enum to know what rules our set must follow
   static const CrewCard* isCrew(Card* c);
   static const BonusCard* isBonus(Card* c);
-
+  bool CanAddCrewCard(const CrewCard* crew);//Card rule checker
+  bool AddCard(Card* c);//adds card to set, returns false if addition fails
+  bool sizeValid();//Makes sure their is at least 2 cards in a set
+  bool HasOrbiter();
+  /*Checks if there is an orbiter card already 
+  added to the set */
+  bool CanAddOrbiterCard(const BonusCard* orbiter);
+  SetType getSetType();//Tells us our set type
  private:
   SetType SetType_;//Used to know if the set will follow a mission or rank
   int SetRank;//Sets the rank number that the set will follow
