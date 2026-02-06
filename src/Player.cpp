@@ -23,6 +23,10 @@ int Player::getHandSize() {
     return playerHand.size();
 }
 
+const std::vector<CardSet*>& Player::getHiredSets() const {
+    return hiredSets;
+}
+
 bool Player::hasMission(char mission) {
     return playerHand.HasCardWithMission(mission);
 }

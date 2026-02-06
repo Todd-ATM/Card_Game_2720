@@ -184,3 +184,14 @@ void Game::buildDeck() {
         }
     }
 }
+
+int Game::calculateFinalScore(const Player& p) {
+    int totalScore = 0;
+    const std::vector<CardSet*>& sets = p.getHiredSets();
+    for (CardSet* s : sets) {
+        if (s != nullptr) {
+            totalScore += s->getScore();
+        }
+    }
+    return totalScore;
+}

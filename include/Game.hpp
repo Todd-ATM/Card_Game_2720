@@ -26,6 +26,7 @@ class Game {
   int turnCount;
 
   void takeTurn(Player* opponent);
+  int calculateFinalScore(const Player& p);
   void switchTurn();
   Player* getOpponent();
   void buildDeck();

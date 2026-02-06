@@ -50,6 +50,8 @@ class Player {
 
   std::string getName();
 
+  const std::vector<CardSet*>& getHiredSets() const;
+
  protected:
   //TODO(Todd) implement Hand when added
   Hand playerHand;
