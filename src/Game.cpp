@@ -70,8 +70,7 @@ void Game::takeTurn(Player* opponent) {
     RecruitDecision Decision = currentPlayer->chooseRecruitAction();
 
     if (Decision == RecruitDecision::RecruitFromMissionControl) {
-        //temporary message
-        std::cout << "You picked Recruit From Mission Control" << std::endl;
+        Player::AskRequest req = currentPlayer->chooseAskRequest();
     } else if (Decision == RecruitDecision::Draw3) {
         std::cout << "You picked Draw 3 cards" << std::endl;
         for (int i = 0; i < 3; i++) {

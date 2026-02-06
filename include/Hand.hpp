@@ -17,6 +17,8 @@ class Hand : public Collection {
   std::vector<int> FindCardIndexRank(int rank);
   std::vector<int> FindCardIndexMission(char mission);
   void displayCardAtIndex(int index);
+  char getFirstCrewMission();
+  int getFirstCrewRank();
 };
 
 #endif

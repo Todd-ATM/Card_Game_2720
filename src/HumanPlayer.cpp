@@ -57,3 +57,67 @@ int HumanPlayer::chooseCardToGive(std::vector<int> cards) {
     }
     return cards[0];
 }
+
+Player::AskRequest HumanPlayer::chooseAskRequest() {
+    char mission;
+    int rank, decision;
+    while (true) {
+        std::cout << R"(
+What card would you like to ask the opponent for?
+
+1. Rank
+2. Mission)" << std::endl;
+        std::cin >> decision;
+        //exception handling
+        if (!std::cin) { //if user enters non int
+            std::cin.clear();
+            std::cin.ignore(100, '\n');
+            std::cout << "Please enter valid input" << std::endl;
+            continue;
+        }
+
+        if (decision == 1) {
+            while (true) {
+                std::cout << R"(which Number rank would you like to ask for? 1-4)" << std::endl;
+                std::cin >> rank;
+                //exception handling
+                if (!std::cin) { //if user enters non int
+                    std::cin.clear();
+                    std::cin.ignore(100, '\n');
+                    std::cout << "Please enter valid input" << std::endl;
+                    continue;
+                }
+
+                if (rank >= 1 && rank <= 4) {
+                    return Player::AskRequest{Player::AskType::Rank, ' ', rank};
+                }
+
+                std::cout << "Please enter valid input" << std::endl;
+            }
+        }
+
+        if (decision == 2) {
+            while (true) {
+                std::cout << R"(which Mission would you like to ask for? I,F,M,G)" << std::endl;
+                std::cin >> mission;
+                //exception handling
+                if (!std::cin) {
+                    std::cin.clear();
+                    std::cin.ignore(100, '\n');
+                    std::cout << "Please enter valid input" << std::endl;
+                    continue;
+                }
+
+                if (mission == 'I' ||
+                    mission == 'F' ||
+                    mission == 'M' ||
+                    mission == 'G') {
+                return Player::AskRequest{Player::AskType::Mission, mission, 0};
+                }
+
+                std::cout << "please enter valid input" << std::endl;
+            }
+        }
+        std::cout << "Please enter valid input" << std::endl;
+    }
+}

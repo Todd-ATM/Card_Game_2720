@@ -11,6 +11,13 @@
 
 class Player {
  public:
+  //for requesting from opponents hand
+  enum class AskType {Mission, Rank};
+  struct AskRequest {
+    AskType type;
+    char mission;
+    int rank;
+  };
   Player(); //default constructor
   Player(std::string name); //custom constructor
   virtual ~Player(); //virtual destructor
@@ -34,6 +41,8 @@ class Player {
   //choose which card to give away different for ai or human
   virtual int chooseCardToGive(std::vector<int> cardOptions) = 0;
 
+  virtual AskRequest chooseAskRequest() = 0;
+
 
   std::string getName();
 
@@ -41,6 +50,7 @@ class Player {
   //TODO(Todd) implement Hand when added
   Hand playerHand;
   std::string name;
+  int aiTurns = 0;
 };
 
 #endif

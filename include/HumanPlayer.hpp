@@ -9,6 +9,7 @@ class HumanPlayer : public Player {
  public:
   RecruitDecision chooseRecruitAction() override;
   int chooseCardToGive(std::vector<int> cardOptions) override;
+  Player::AskRequest chooseAskRequest() override;
   HumanPlayer();
 };
 

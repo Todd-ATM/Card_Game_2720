@@ -76,6 +76,26 @@ void Hand::displayCardAtIndex(int index) {
     }
 }
 
+char Hand::getFirstCrewMission() {
+  for (int i = 0; i < count; i++) {
+    CrewCard* crew = dynamic_cast<CrewCard*>(cards[i]);
+    if (crew != nullptr) {
+      return crew->getMission();
+    }
+  }
+  return 'I'; //default
+}
+
+int Hand::getFirstCrewRank() {
+  for (int i = 0; i < count; i++) {
+    CrewCard* crew = dynamic_cast<CrewCard*>(cards[i]);
+    if (crew != nullptr) {
+      return crew->getRank();
+    }
+  }
+  return 1;
+}
+
 
 
 
