@@ -21,6 +21,7 @@ class CardSet : public Collection {
   bool AddCard(Card* c);//adds card to set, returns false if addition fails
   bool sizeValid();//Makes sure their is at least 2 cards in a set
   bool HasOrbiter();
+  int getScore();
   /*Checks if there is an orbiter card already 
   added to the set */
   bool CanAddOrbiterCard(const BonusCard* orbiter);

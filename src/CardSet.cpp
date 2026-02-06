@@ -172,4 +172,30 @@ CardSet::SetType CardSet::getSetType() {
     return SetType::None;
 }
 
+int CardSet::getScore() {
+    if (sizeValid() == false) {
+        return 0;
+    }
+    int SumOfRanks = 0;
+    int CardsCounted = 0;
+    for (int i = 0; i < count; i++) {
+        const CrewCard* scoreCard = isCrew(cards[i]);
+        if (crew != nullptr) {
+            SumOfRanks += scoreCard->getRank();
+            CardsCounted++;
+        }
+    }
+    int finalScore = 0;
+    SetType type = getSetType();
+    if (type == SetType::ByRank) {
+        finalScore = SumOfRanks;
+    } else {
+        finalScore = SumOfRanks + CardsCounted;
+    }
+    if (hasOrbiter == true) {
+        finalScore *= 2;
+    }
+    return finalScore;
+}
+
 
