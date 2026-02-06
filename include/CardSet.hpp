@@ -26,6 +26,7 @@ class CardSet : public Collection {
   added to the set */
   bool CanAddOrbiterCard(const BonusCard* orbiter);
   SetType getSetType();//Tells us our set type
+
  private:
   SetType SetType_;//Used to know if the set will follow a mission or rank
   int SetRank;//Sets the rank number that the set will follow
