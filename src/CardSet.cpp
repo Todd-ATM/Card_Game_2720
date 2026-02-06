@@ -180,7 +180,7 @@ int CardSet::getScore() {
     int CardsCounted = 0;
     for (int i = 0; i < count; i++) {
         const CrewCard* scoreCard = isCrew(cards[i]);
-        if (crew != nullptr) {
+        if (scoreCard != nullptr) {
             SumOfRanks += scoreCard->getRank();
             CardsCounted++;
         }
