@@ -71,6 +71,72 @@ void Game::takeTurn(Player* opponent) {
 
     if (Decision == RecruitDecision::RecruitFromMissionControl) {
         Player::AskRequest req = currentPlayer->chooseAskRequest();
+
+        if (req.type == Player::AskType::Mission) {
+            char m = req.mission;
+
+            if (!currentPlayer->hasMission(m)) {
+                std::cout << R"(
+- You need to ask opponent for a mission already within your own hand:
+- Drawing one card from the top of the deck instead
+)" << std::endl;
+            Card* Drawn = deck.take_card(0);
+            if (Drawn == nullptr) {
+                return;
+            }
+            currentPlayer->addCard(Drawn);
+            return;
+            }
+
+            if (opponent->hasMission(m)) {
+                Card* received = opponent->giveCardByMission(m);
+                std::cout << currentPlayer->getName() << " received a card with the mission " << m;
+                currentPlayer->addCard(received);
+                return;
+            } else {
+                std::cout << "Opponent has no mission " << m << std::endl;
+                std::cout << "Drawing one card off the top of the deck" << std::endl;
+                Card* Drawn = deck.take_card(0);
+                if (Drawn == nullptr) {
+                    return;
+                }
+                currentPlayer->addCard(Drawn);
+                return;
+            }
+        }
+
+        if (req.type == Player::AskType::Rank) {
+            int r = req.rank;
+
+            if (!currentPlayer->hasRank(r)) {
+                std::cout << R"(
+- You need to ask opponent for a rank already within your own hand:
+- Drawing one card from the top of the deck instead
+)" << std::endl;
+            Card* Drawn = deck.take_card(0);
+            if (Drawn == nullptr) {
+                return;
+            }
+            currentPlayer->addCard(Drawn);
+            return;
+            }
+
+            if (opponent->hasRank(r)) {
+                Card* received = opponent->giveCardByRank(r);
+                std::cout << currentPlayer->getName() << " received a card with rank " << r;
+                currentPlayer->addCard(received);
+                return;
+            } else {
+                std::cout << "Opponent has no rank " << r << std::endl;
+                std::cout << "Drawing one card off the top of the deck" << std::endl;
+                Card* Drawn = deck.take_card(0);
+                if (Drawn == nullptr) {
+                    return;
+                }
+                currentPlayer->addCard(Drawn);
+                return;
+            }
+        }
     } else if (Decision == RecruitDecision::Draw3) {
         std::cout << "You picked Draw 3 cards" << std::endl;
         for (int i = 0; i < 3; i++) {
