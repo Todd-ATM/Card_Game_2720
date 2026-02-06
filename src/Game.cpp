@@ -35,6 +35,18 @@ The Game ends when the talent pool is empty.
     //deck.shuffle()
     currentPlayer = &human;
     gameLoop();
+    std::cout << "The Final Scores" << std::endl;
+    int humanScore = calculateFinalScore(human);
+    int aiScore = calculateFinalScore(ai);;
+    std::cout << human.getName() << ": " << humanScore << std::endl;
+    std::cout << ai.getName() << ": " << aiScore << std::endl;
+    if (humanScore > aiScore) {
+        std::cout << human.getName() << " wins" << std::endl;
+    } else if (aiScore > humanScore) {
+        std::cout << ai.getName() << " wins" << std::endl;
+    } else {
+        std::cout << "It's a tie" << std::endl;
+    }
 }
 
 bool Game::isGameOver() {
