@@ -35,6 +35,18 @@ The Game ends when the talent pool is empty.
     //deck.shuffle()
     currentPlayer = &human;
     gameLoop();
+    std::cout << "The Final Scores" << std::endl;
+    int humanScore = calculateFinalScore(human);
+    int aiScore = calculateFinalScore(ai);;
+    std::cout << human.getName() << ": " << humanScore << std::endl;
+    std::cout << ai.getName() << ": " << aiScore << std::endl;
+    if (humanScore > aiScore) {
+        std::cout << human.getName() << " wins" << std::endl;
+    } else if (aiScore > humanScore) {
+        std::cout << ai.getName() << " wins" << std::endl;
+    } else {
+        std::cout << "It's a tie" << std::endl;
+    }
 }
 
 bool Game::isGameOver() {
@@ -70,8 +82,78 @@ void Game::takeTurn(Player* opponent) {
     RecruitDecision Decision = currentPlayer->chooseRecruitAction();
 
     if (Decision == RecruitDecision::RecruitFromMissionControl) {
-        //temporary message
-        std::cout << "You picked Recruit From Mission Control" << std::endl;
+        Player::AskRequest req = currentPlayer->chooseAskRequest();
+
+        if (req.type == Player::AskType::Mission) {
+            char m = req.mission;
+
+            if (!currentPlayer->hasMission(m)) {
+                std::cout << R"(
+- You need to ask opponent for a mission already within your own hand:
+- Drawing one card from the top of the deck instead
+)" << std::endl;
+            Card* Drawn = deck.take_card(0);
+            if (Drawn == nullptr) {
+                return;
+            }
+            currentPlayer->addCard(Drawn);
+            return;
+            }
+
+            if (opponent->hasMission(m)) {
+                Card* received = opponent->giveCardByMission(m);
+                std::cout << currentPlayer->getName() << R"(received a card with the mission )" << m;
+
+                if (!currentPlayer->layDownImmediateSet(received)) {
+                    currentPlayer->addCard(received);
+                }
+                return;
+            } else {
+                std::cout << "Opponent has no mission " << m << std::endl;
+                std::cout << R"(Drawing one card off the top of the deck)" << std::endl;
+                Card* Drawn = deck.take_card(0);
+                if (Drawn == nullptr) {
+                    return;
+                }
+                currentPlayer->addCard(Drawn);
+                return;
+            }
+        }
+
+        if (req.type == Player::AskType::Rank) {
+            int r = req.rank;
+
+            if (!currentPlayer->hasRank(r)) {
+                std::cout << R"(
+- You need to ask opponent for a rank already within your own hand:
+- Drawing one card from the top of the deck instead
+)" << std::endl;
+            Card* Drawn = deck.take_card(0);
+            if (Drawn == nullptr) {
+                return;
+            }
+            currentPlayer->addCard(Drawn);
+            return;
+            }
+
+            if (opponent->hasRank(r)) {
+                Card* received = opponent->giveCardByRank(r);
+                std::cout << currentPlayer->getName() << R"( received a card with rank )" << r;
+                if (!currentPlayer->layDownImmediateSet(received)) {
+                    currentPlayer->addCard(received);
+                }
+                return;
+            } else {
+                std::cout << "Opponent has no rank " << r << std::endl;
+                std::cout << R"(Drawing one card off the top of the deck)" << std::endl;
+                Card* Drawn = deck.take_card(0);
+                if (Drawn == nullptr) {
+                    return;
+                }
+                currentPlayer->addCard(Drawn);
+                return;
+            }
+        }
     } else if (Decision == RecruitDecision::Draw3) {
         std::cout << "You picked Draw 3 cards" << std::endl;
         for (int i = 0; i < 3; i++) {
@@ -113,4 +195,15 @@ void Game::buildDeck() {
             deck.add_card(new CrewCard(c, i));
         }
     }
+}
+
+int Game::calculateFinalScore(const Player& p) {
+    int totalScore = 0;
+    const std::vector<CardSet*>& sets = p.getHiredSets();
+    for (CardSet* s : sets) {
+        if (s != nullptr) {
+            totalScore += s->getScore();
+        }
+    }
+    return totalScore;
 }

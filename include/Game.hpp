@@ -22,10 +22,11 @@ class Game {
   Player* currentPlayer;
   HumanPlayer human;
   AiPlayer ai;
-  Drawdeck deck;
+  DrawDeck deck;
   int turnCount;
 
   void takeTurn(Player* opponent);
+  int calculateFinalScore(const Player& p);
   void switchTurn();
   Player* getOpponent();
   void buildDeck();
