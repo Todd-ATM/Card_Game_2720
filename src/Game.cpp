@@ -91,7 +91,10 @@ void Game::takeTurn(Player* opponent) {
             if (opponent->hasMission(m)) {
                 Card* received = opponent->giveCardByMission(m);
                 std::cout << currentPlayer->getName() << R"(received a card with the mission )" << m;
-                currentPlayer->addCard(received);
+
+                if (!currentPlayer->layDownImmediateSet(received)) {
+                    currentPlayer->addCard(received);
+                }
                 return;
             } else {
                 std::cout << "Opponent has no mission " << m << std::endl;
@@ -124,7 +127,9 @@ void Game::takeTurn(Player* opponent) {
             if (opponent->hasRank(r)) {
                 Card* received = opponent->giveCardByRank(r);
                 std::cout << currentPlayer->getName() << R"( received a card with rank )" << r;
-                currentPlayer->addCard(received);
+                if (!currentPlayer->layDownImmediateSet(received)) {
+                    currentPlayer->addCard(received);
+                }
                 return;
             } else {
                 std::cout << "Opponent has no rank " << r << std::endl;

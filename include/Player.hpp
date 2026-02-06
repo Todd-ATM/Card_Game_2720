@@ -6,6 +6,8 @@
 #include <iostream>
 #include "RecruitDecision.hpp"
 #include "Hand.hpp"
+#include "CardSet.hpp"
+#include "CrewCard.hpp"
 
 
 
@@ -43,6 +45,8 @@ class Player {
 
   virtual AskRequest chooseAskRequest() = 0;
 
+  bool layDownImmediateSet(Card* received);
+
 
   std::string getName();
 
@@ -51,6 +55,7 @@ class Player {
   Hand playerHand;
   std::string name;
   int aiTurns = 0;
+  std::vector<CardSet*> hiredSets;
 };
 
 #endif

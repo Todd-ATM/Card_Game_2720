@@ -85,7 +85,7 @@ bool CardSet::AddCard(Card* c) {
         const CrewCard* FirstCrew = nullptr;
         for (int i = 0; i < count; i++) {
             const CrewCard* crd = isCrew(cards[i]);
-            if (c != nullptr) {
+            if (crd != nullptr) {
                 CrewCountPreAdd++;
                 if (FirstCrew == nullptr) {
                 FirstCrew = crd;
